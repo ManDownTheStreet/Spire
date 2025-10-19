@@ -1,0 +1,82 @@
+[gd_scene load_steps=10 format=3 uid="uid://v65s4ckysark"]
+
+[ext_resource type="Script" path="res://Player/Scr_player.gd" id="1_75o46"]
+[ext_resource type="Texture2D" uid="uid://bkcgwj04f7bbc" path="res://Player/Sock boy.png" id="2_e8p6b"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8hiid"]
+radius = 31.0
+height = 94.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvrec"]
+atlas = ExtResource("2_e8p6b")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0daar"]
+atlas = ExtResource("2_e8p6b")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_witv2"]
+atlas = ExtResource("2_e8p6b")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ui1fx"]
+atlas = ExtResource("2_e8p6b")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fqcf"]
+atlas = ExtResource("2_e8p6b")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ha8c4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvrec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0daar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_witv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ui1fx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0fqcf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Player" type="CharacterBody2D"]
+position = Vector2(10, 20)
+script = ExtResource("1_75o46")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 3.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_horizontal_offset = 0.3
+drag_vertical_offset = 0.2
+drag_top_margin = 0.4
+drag_bottom_margin = 0.1
+
+[node name="Col_Player" type="CollisionShape2D" parent="."]
+position = Vector2(36, 26)
+shape = SubResource("CapsuleShape2D_8hiid")
+debug_color = Color(0.544957, 7.06559e-05, 0.472632, 0.42)
+
+[node name="Spr_Player" type="AnimatedSprite2D" parent="."]
+position = Vector2(36, 26)
+scale = Vector2(2.87875, 2.87875)
+sprite_frames = SubResource("SpriteFrames_ha8c4")
+frame_progress = 0.904094
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

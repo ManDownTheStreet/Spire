@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://3dpim2qyxfpf"]
+
+[ext_resource type="Script" uid="uid://chr56rkly4ed2" path="res://Goal/obj_goal.gd" id="1_xoxgs"]
+[ext_resource type="Texture2D" uid="uid://rwck10sbgjl" path="res://Spike/Spr_Spike.png" id="2_w8p70"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mp5nc"]
+size = Vector2(13.5, 25)
+
+[node name="Obj_Goal" type="Area2D"]
+script = ExtResource("1_xoxgs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(25.9375, 35.9375)
+shape = SubResource("RectangleShape2D_mp5nc")
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(25.9375, 25.9375)
+scale = Vector2(1.62109, 1.62109)
+texture = ExtResource("2_w8p70")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://b0k7hi6bk6y5y"]
+
+[ext_resource type="Texture2D" uid="uid://b28dbefbhyu0v" path="res://icon.svg" id="1_n5vkh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8dler"]
+size = Vector2(264, 51)
+
+[node name="Platform" type="RigidBody2D"]
+gravity_scale = 0.0
+
+[node name="Col_Platform" type="CollisionShape2D" parent="."]
+position = Vector2(132, 25.5)
+shape = SubResource("RectangleShape2D_8dler")
+
+[node name="Spr_Platform" type="Sprite2D" parent="."]
+position = Vector2(132.25, 25.5)
+scale = Vector2(2.05859, 0.398438)
+texture = ExtResource("1_n5vkh")
+
+[node name="txt_Platform" type="RichTextLabel" parent="Spr_Platform"]
+offset_left = 5.88506
+offset_top = -32.0
+offset_right = 84.8851
+offset_bottom = -12.0
+scale = Vector2(0.0473587, 0.206636)
+text = "Weezer"
+scroll_active = false
+metadata/_edit_use_anchors_ = true

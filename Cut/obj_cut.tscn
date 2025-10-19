@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://ceftmsvtpfj7j"]
+
+[ext_resource type="Script" uid="uid://bk6m46071ewf3" path="res://Cut/scr_cut.gd" id="1_hr5lf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mp5nc"]
+size = Vector2(16.9375, 16.0625)
+
+[node name="Obj_Cut" type="Area2D"]
+scale = Vector2(5.4000006, 1)
+script = ExtResource("1_hr5lf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mp5nc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

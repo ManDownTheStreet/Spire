@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://baikuyro5sygi"]
+
+[ext_resource type="Script" uid="uid://dlsku62qpowp4" path="res://Spike/obj_spike.gd" id="1_5rwfx"]
+[ext_resource type="PackedScene" uid="uid://c24i38w7mkq4g" path="res://accept_dialog.tscn" id="2_208rx"]
+[ext_resource type="Texture2D" uid="uid://rwck10sbgjl" path="res://Spike/Spr_Spike.png" id="2_rl1p4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mp5nc"]
+size = Vector2(85.75, 24.25)
+
+[node name="Obj_Spike" type="Area2D"]
+script = ExtResource("1_5rwfx")
+Dialog = ExtResource("2_208rx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(25.5, 35.9375)
+shape = SubResource("RectangleShape2D_mp5nc")
+
+[node name="Icon" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(25.9375, 25.9375)
+scale = Vector2(1.62109, 1.62109)
+texture = ExtResource("2_rl1p4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://dofwohu2luief"]
+
+[ext_resource type="PackedScene" uid="uid://baikuyro5sygi" path="res://Spike/obj_spike.tscn" id="2_5mv0o"]
+[ext_resource type="PackedScene" uid="uid://v65s4ckysark" path="res://Player/player2.tscn" id="3_jogiq"]
+[ext_resource type="PackedScene" uid="uid://3dpim2qyxfpf" path="res://Goal/obj_goal.tscn" id="4_fduo7"]
+
+[sub_resource type="TileSet" id="TileSet_mlbiq"]
+
+[node name="Level1" type="Node2D"]
+
+[node name="Obj_Spike" parent="." instance=ExtResource("2_5mv0o")]
+position = Vector2(543, 236)
+
+[node name="Player" parent="." instance=ExtResource("3_jogiq")]
+position = Vector2(367, 201)
+
+[node name="Obj_Goal" parent="." instance=ExtResource("4_fduo7")]
+position = Vector2(822, 236)
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_mlbiq")
+format = 2

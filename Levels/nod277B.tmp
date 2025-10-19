@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cw7lsdlsxhec6"]
+
+[ext_resource type="Script" path="res://scr_Checkpoint.gd" id="1_lofod"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gf8ly"]
+
+[node name="Node2D" type="Area2D"]
+script = ExtResource("1_lofod")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(10, 10)
+shape = SubResource("RectangleShape2D_gf8ly")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
